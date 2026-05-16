@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talukder Bari Welfare Association</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--dk:#0a1f0a;--dk2:#122012;--dk3:#1a2e1a;--dk4:#1f3a1f;
+--mg:#27500A;--mg2:#3B6D11;--lg:#639922;
+--border:#2a4a2a;--muted:#a8c890;
+--danger:#ff6b6b;--dangerb:#3a1515;--warn:#ffc947;--warnb:#3a2e0a;
+--card:#162816;--cardb:#1e3a1e;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--dk);color:#fff;min-height:100vh;font-size:14px;}
+.hdr{background:var(--dk2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;}
+.hdr-top{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-icon{width:46px;height:46px;background:var(--mg2);border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--lg);}
+.brand-icon i{font-size:22px;color:#fff;}
+.brand h1{font-size:14px;font-weight:700;color:#fff;line-height:1.3;}
+.brand p{font-size:11px;color:var(--muted);}
+.hdr-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:all .15s;color:#fff;}
+.btn-acc{background:var(--mg2);color:#fff;border:1px solid var(--lg);}
+.btn-acc:hover{background:var(--lg);}
+.btn-ghost{background:transparent;color:#fff;border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--dk3);}
+.btn-danger{background:var(--dangerb);color:var(--danger);border:1px solid #5a2525;}
+.btn-danger:hover{background:#4a1a1a;}
+.btn-sm{padding:4px 10px;font-size:11px;}
+.admin-tag{background:var(--mg);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid var(--lg);}
+nav{background:var(--dk3);border-top:1px solid var(--border);}
+nav ul{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:0;list-style:none;overflow-x:auto;}
+nav li a{display:flex;align-items:center;gap:6px;padding:9px 14px;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;user-select:none;}
+nav li a:hover{color:#fff;background:var(--dk4);}
+nav li a.active{color:#fff;border-bottom-color:#fff;}
+.main{max-width:1200px;margin:0 auto;padding:20px;}
+.page{display:none;}.page.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px;}
+.card-sm{padding:14px;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.ct{font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:7px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;}
+.sc{background:var(--cardb);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--mg2);}
+.sc.red{border-left-color:var(--danger);}
+.sc.warn{border-left-color:var(--warn);}
+.sc.acc{border-left-color:#7ecb3a;}
+.sc-label{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.sc-val{font-size:22px;font-weight:800;color:#fff;}
+.sc.red .sc-val{color:var(--danger);}
+.sc.warn .sc-val{color:var(--warn);}
+.sc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--dk4);color:var(--muted);font-weight:700;padding:9px 10px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:#fff;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--dk3);}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bg{background:#1a3a0a;color:#a8e060;border:1px solid #2d5a15;}
+.br{background:var(--dangerb);color:var(--danger);border:1px solid #5a2020;}
+.by{background:var(--warnb);color:var(--warn);border:1px solid #5a3a0a;}
+.bb{background:#0a2040;color:#7ab8ff;border:1px solid #1a4070;}
+.bgr{background:var(--dk4);color:var(--muted);border:1px solid var(--border);}
+.bpurple{background:#1a0a3a;color:#c0a0ff;border:1px solid #3a1a7a;}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--mg);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:1px solid var(--lg);flex-shrink:0;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--dk2);border:1px solid var(--border);border-radius:16px;padding:24px;width:92%;max-width:500px;max-height:88vh;overflow-y:auto;}
+.mh{font-size:15px;font-weight:700;color:#fff;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.fg{margin-bottom:13px;}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:#fff;background:var(--dk3);outline:none;transition:border .15s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--mg2);}
+.fg select option{background:var(--dk2);color:#fff;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
+.sb{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.sb input{flex:1;min-width:140px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:12px;color:#fff;background:var(--dk3);outline:none;}
+.sb input::placeholder{color:var(--muted);}
+.sb input:focus{border-color:var(--mg2);}
+.sb select{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:12px;color:#fff;background:var(--dk3);outline:none;}
+.sb select option{background:var(--dk2);}
+.pbar{background:var(--dk4);border-radius:20px;height:5px;}
+.pfill{height:100%;border-radius:20px;background:var(--mg2);}
+.notif-area{position:relative;}
+.notif-list{display:none;position:absolute;right:0;top:38px;background:var(--dk2);border:1px solid var(--border);border-radius:12px;width:300px;z-index:500;padding:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.notif-list.open{display:block;}
+.notif-item{padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:#fff;}
+.notif-item:hover{background:var(--dk3);}
+.notif-item.unread{background:var(--dk4);}
+.ndot{width:7px;height:7px;background:var(--danger);border-radius:50%;margin-top:3px;flex-shrink:0;}
+.empty{text-align:center;padding:36px;color:var(--muted);}
+.empty i{font-size:36px;display:block;margin-bottom:10px;opacity:.5;}
+.tbl-wrap{overflow-x:auto;}
+.page-title{font-size:16px;font-weight:700;color:#fff;display:flex;align-items:center;gap:7px;}
+@media(max-width:640px){
+  .fr{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .brand h1{font-size:12px;}
+  .hdr-top{gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-leaf"></i></div>
+      <div>
+        <h1>Talukder Bari Welfare Association</h1>
+        <p>তালুকদার বাড়ি কল্যাণ সংগঠন — হিসাব ব্যবস্থাপনা</p>
+      </div>
+    </div>
+    <div class="hdr-btns">
+      <div class="notif-area">
+        <button class="btn btn-ghost" onclick="toggleNotif()">
+          <i class="ti ti-bell"></i>
+          <span id="notif-count" style="display:none;background:var(--danger);color:#fff;border-radius:20px;padding:1px 6px;font-size:10px;"></span>
+        </button>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+      <span id="admin-tag" style="display:none;" class="admin-tag"><i class="ti ti-shield-check"></i> Admin</span>
+      <button class="btn btn-acc" onclick="openModal('login-modal')" id="login-btn"><i class="ti ti-lock"></i> Admin Login</button>
+      <button class="btn btn-ghost" onclick="doLogout()" id="logout-btn" style="display:none;"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+  <nav><ul>
+    <li><a class="active" onclick="goPage('dashboard',this)"><i class="ti ti-layout-dashboard"></i> ড্যাশবোর্ড</a></li>
+    <li><a onclick="goPage('members',this)"><i class="ti ti-users"></i> সদস্য</a></li>
+    <li><a onclick="goPage('payments',this)"><i class="ti ti-cash"></i> পেমেন্ট</a></li>
+    <li><a onclick="goPage('dues',this)"><i class="ti ti-alert-circle"></i> বকেয়া</a></li>
+    <li><a onclick="goPage('expenses',this)"><i class="ti ti-receipt-2"></i> খরচ</a></li>
+    <li><a onclick="goPage('docs',this)"><i class="ti ti-folder"></i> ডকুমেন্ট</a></li>
+    <li><a onclick="goPage('reports',this)"><i class="ti ti-chart-bar"></i> রিপোর্ট</a></li>
+  </ul></nav>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+    <div>
+      <h2 style="font-size:17px;font-weight:700;color:#fff;">স্বাগতম! 🌿</h2>
+      <p style="font-size:12px;color:var(--muted);">সর্বশেষ আপডেট: <span id="last-upd"></span></p>
+    </div>
+    <div id="clock-box" style="text-align:right;"></div>
+  </div>
+  <div class="stats" id="dash-stats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="card card-sm">
+      <div class="ch"><span class="ct"><i class="ti ti-trending-up"></i> সাম্প্রতিক পেমেন্ট</span></div>
+      <div id="dash-recent"></div>
+    </div>
+    <div class="card card-sm">
+      <div class="ch"><span class="ct"><i class="ti ti-alert-triangle" style="color:var(--danger)"></i> বকেয়া সদস্য</span></div>
+      <div id="dash-dues"></div>
+    </div>
+  </div>
+  <div class="card card-sm">
+    <div class="ch"><span class="ct"><i class="ti ti-chart-bar"></i> মাসিক সংগ্রহ চার্ট</span></div>
+    <div id="bar-chart" style="display:flex;align-items:flex-end;gap:4px;height:100px;"></div>
+    <div id="bar-labels" style="display:flex;gap:4px;margin-top:4px;"></div>
+  </div>
+</div>
+
+<!-- MEMBERS -->
+<div id="page-members" class="page">
+  <div class="ch" style="margin-bottom:14px;">
+    <h2 class="page-title"><i class="ti ti-users"></i> সদস্য তালিকা (<span id="mem-count">0</span> জন)</h2>
+    <button class="btn btn-acc" id="add-mem-btn" onclick="openAddMember()" style="display:none;"><i class="ti ti-plus"></i> নতুন সদস্য</button>
+  </div>
+  <div class="sb">
+    <input type="text" placeholder="নাম দিয়ে খুঁজুন..." oninput="filterMem(this.value)">
+    <select onchange="filterMemStatus(this.value)">
+      <option value="">সব সদস্য</option>
+      <option value="active">স্থানীয়</option>
+      <option value="probashi">প্রবাসী</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;"><div class="tbl-wrap">
+    <table><thead><tr>
+      <th>#</th><th>নাম</th><th>ধরন</th><th>চাঁদা/মাস</th><th>যোগদান</th><th>মোট জমা</th><th>বকেয়া</th><th>ঠিকানা</th>
+      <th id="mem-act-th" style="display:none;">Action</th>
+    </tr></thead><tbody id="mem-body"></tbody></table>
+  </div></div>
+</div>
+
+<!-- PAYMENTS -->
+<div id="page-payments" class="page">
+  <div class="ch" style="margin-bottom:14px;">
+    <h2 class="page-title"><i class="ti ti-cash"></i> পেমেন্ট রেকর্ড</h2>
+    <button class="btn btn-acc" id="add-pay-btn" onclick="openAddPayment()" style="display:none;"><i class="ti ti-plus"></i> পেমেন্ট যোগ</button>
+  </div>
+  <div class="sb">
+    <input type="text" placeholder="নাম বা রিসিট খুঁজুন..." oninput="filterPay(this.value)">
+    <select onchange="filterPayMonth(this.value)" id="pay-month-sel"><option value="">সব মাস</option></select>
+    <select onchange="filterPayMethod(this.value)">
+      <option value="">সব মাধ্যম</option><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option>
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;"><div class="tbl-wrap">
+    <table><thead><tr>
+      <th>রিসিট</th><th>সদস্য</th><th>মাস</th><th>পরিমাণ</th><th>তারিখ</th><th>মাধ্যম</th><th>আপডেটকারী</th><th>নোট</th>
+      <th id="pay-act-th" style="display:none;">Action</th>
+    </tr></thead><tbody id="pay-body"></tbody></table>
+  </div></div>
+</div>
+
+<!-- DUES -->
+<div id="page-dues" class="page">
+  <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <h2 class="page-title"><i class="ti ti-alert-circle" style="color:var(--danger)"></i> বকেয়া তালিকা</h2>
+    <div id="due-total-badge"></div>
+  </div>
+  <div id="dues-content"></div>
+</div>
+
+<!-- EXPENSES -->
+<div id="page-expenses" class="page">
+  <div class="ch" style="margin-bottom:14px;">
+    <h2 class="page-title"><i class="ti ti-receipt-2"></i> খরচের হিসাব</h2>
+    <button class="btn btn-acc" id="add-exp-btn" onclick="openAddExpense()" style="display:none;"><i class="ti ti-plus"></i> খরচ যোগ</button>
+  </div>
+  <div class="stats" id="exp-stats"></div>
+  <div class="card" style="padding:0;overflow:hidden;"><div class="tbl-wrap">
+    <table><thead><tr>
+      <th>#</th><th>তারিখ</th><th>বিবরণ</th><th>ক্যাটাগরি</th><th>স্থান</th><th>পরিমাণ</th><th>অনুমোদন</th>
+      <th id="exp-act-th" style="display:none;">Action</th>
+    </tr></thead><tbody id="exp-body"></tbody></table>
+  </div></div>
+</div>
+
+<!-- DOCS -->
+<div id="page-docs" class="page">
+  <div class="ch" style="margin-bottom:14px;">
+    <h2 class="page-title"><i class="ti ti-folder"></i> ডকুমেন্ট ও মিডিয়া</h2>
+    <button class="btn btn-acc" id="add-doc-btn" onclick="openAddDoc()" style="display:none;"><i class="ti ti-plus"></i> ডকুমেন্ট যোগ</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;" id="docs-grid"></div>
+</div>
+
+<!-- REPORTS -->
+<div id="page-reports" class="page">
+  <h2 class="page-title" style="margin-bottom:16px;"><i class="ti ti-chart-bar"></i> বার্ষিক রিপোর্ট</h2>
+  <div class="stats" id="rep-stats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="card card-sm">
+      <div class="ct" style="margin-bottom:12px;"><i class="ti ti-calendar"></i> মাসওয়ারি সংগ্রহ</div>
+      <div class="tbl-wrap"><table><thead><tr><th>মাস</th><th>সংগ্রহ</th><th>লক্ষ্য</th><th>হার</th></tr></thead><tbody id="rep-monthly"></tbody></table></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card card-sm">
+        <div class="ct" style="margin-bottom:10px;"><i class="ti ti-trophy"></i> শীর্ষ অবদানকারী</div>
+        <div id="top-donors"></div>
+      </div>
+      <div class="card card-sm">
+        <div class="ct" style="margin-bottom:10px;"><i class="ti ti-tag"></i> খরচের বিভাগ</div>
+        <div id="exp-cats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg" id="login-modal">
+  <div class="modal" style="max-width:340px;text-align:center;">
+    <div style="width:56px;height:56px;background:var(--mg2);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:1px solid var(--lg);"><i class="ti ti-lock" style="font-size:24px;color:#fff;"></i></div>
+    <div class="mh" style="justify-content:center;">Admin প্রবেশ</div>
+    <div class="fg"><label>পাসওয়ার্ড</label><input type="password" id="lpw" placeholder="পাসওয়ার্ড দিন" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div id="lerr" style="color:var(--danger);font-size:12px;margin-top:6px;display:none;"></div>
+    <div class="ma" style="justify-content:center;">
+      <button class="btn btn-ghost" onclick="closeModal('login-modal')">বাতিল</button>
+      <button class="btn btn-acc" onclick="doLogin()"><i class="ti ti-login"></i> প্রবেশ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal-bg" id="m-modal">
+  <div class="modal">
+    <div class="mh"><i class="ti ti-user-plus"></i> সদস্য যোগ / সম্পাদনা</div>
+    <div class="fr">
+      <div class="fg"><label>পূর্ণ নাম *</label><input type="text" id="m-name" placeholder="সদস্যের নাম"></div>
+      <div class="fg"><label>মোবাইল</label><input type="tel" id="m-phone" placeholder="01XXXXXXXXX"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>মাসিক চাঁদা *</label>
+        <select id="m-amt"><option value="200">৳200</option><option value="300">৳300</option><option value="500" selected>৳500</option><option value="1000">৳1000</option><option value="0">কাস্টম</option></select>
+      </div>
+      <div class="fg"><label>কাস্টম টাকা</label><input type="number" id="m-camt" placeholder="পরিমাণ"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>যোগদানের মাস *</label><input type="month" id="m-join"></div>
+      <div class="fg"><label>ঠিকানা</label><input type="text" id="m-addr" placeholder="এলাকা/গ্রাম"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>ধরন</label>
+        <select id="m-type"><option value="active">স্থানীয়</option><option value="probashi">প্রবাসী</option><option value="inactive">Inactive</option></select>
+      </div>
+      <div class="fg"><label>নোট</label><input type="text" id="m-note" placeholder="ঐচ্ছিক"></div>
+    </div>
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="closeModal('m-modal')">বাতিল</button>
+      <button class="btn btn-acc" onclick="saveMember()"><i class="ti ti-check"></i> সংরক্ষণ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal-bg" id="p-modal">
+  <div class="modal">
+    <div class="mh"><i class="ti ti-cash"></i> পেমেন্ট যোগ</div>
+    <div class="fr">
+      <div class="fg"><label>সদস্য *</label><select id="p-mem"></select></div>
+      <div class="fg"><label>মাস *</label><input type="month" id="p-month"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>পরিমাণ (টাকা) *</label><input type="number" id="p-amt" placeholder="টাকা"></div>
+      <div class="fg"><label>তারিখ *</label><input type="date" id="p-date"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>মাধ্যম *</label>
+        <select id="p-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option></select>
+      </div>
+      <div class="fg"><label>রিসিট নম্বর</label><input type="text" id="p-receipt" placeholder="RCP-001"></div>
+    </div>
+    <div class="fg"><label>আপডেটকারী</label><input type="text" id="p-updater" placeholder="কে আপডেট করলেন"></div>
+    <div class="fg"><label>নোট</label><textarea id="p-note" rows="2" placeholder="ঐচ্ছিক মন্তব্য"></textarea></div>
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="closeModal('p-modal')">বাতিল</button>
+      <button class="btn btn-acc" onclick="savePayment()"><i class="ti ti-check"></i> সংরক্ষণ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EXPENSE MODAL -->
+<div class="modal-bg" id="e-modal">
+  <div class="modal">
+    <div class="mh"><i class="ti ti-receipt-2"></i> খরচ যোগ</div>
+    <div class="fr">
+      <div class="fg"><label>তারিখ *</label><input type="date" id="e-date"></div>
+      <div class="fg"><label>পরিমাণ (টাকা) *</label><input type="number" id="e-amt" placeholder="টাকা"></div>
+    </div>
+    <div class="fg"><label>বিবরণ *</label><input type="text" id="e-desc" placeholder="খরচের বিবরণ লিখুন"></div>
+    <div class="fr">
+      <div class="fg"><label>ক্যাটাগরি</label>
+        <select id="e-cat"><option>সংগঠন পরিচালনা</option><option>সামাজিক কার্যক্রম</option><option>চিকিৎসা সহায়তা</option><option>শিক্ষা সহায়তা</option><option>অবকাঠামো</option><option>ধর্মীয় অনুষ্ঠান</option><option>অন্যান্য</option></select>
+      </div>
+      <div class="fg"><label>স্থান / Location</label><input type="text" id="e-loc" placeholder="কোথায় খরচ হলো"></div>
+    </div>
+    <div class="fg"><label>অনুমোদনকারী</label><input type="text" id="e-app" placeholder="কে অনুমোদন দিলেন"></div>
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="closeModal('e-modal')">বাতিল</button>
+      <button class="btn btn-acc" onclick="saveExpense()"><i class="ti ti-check"></i> সংরক্ষণ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD DOC MODAL -->
+<div class="modal-bg" id="d-modal">
+  <div class="modal">
+    <div class="mh"><i class="ti ti-file-plus"></i> ডকুমেন্ট যোগ</div>
+    <div class="fg"><label>শিরোনাম *</label><input type="text" id="d-title" placeholder="ডকুমেন্টের নাম"></div>
+    <div class="fr">
+      <div class="fg"><label>ধরন</label>
+        <select id="d-type"><option value="notice">নোটিশ</option><option value="pdf">PDF রিপোর্ট</option><option value="photo">ছবি</option><option value="meeting">মিটিং নোট</option><option value="other">অন্যান্য</option></select>
+      </div>
+      <div class="fg"><label>তারিখ</label><input type="date" id="d-date"></div>
+    </div>
+    <div class="fg"><label>লিংক / URL (ঐচ্ছিক)</label><input type="url" id="d-link" placeholder="https://drive.google.com/..."></div>
+    <div class="fg"><label>বিবরণ</label><textarea id="d-desc" rows="2" placeholder="সংক্ষিপ্ত বিবরণ"></textarea></div>
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="closeModal('d-modal')">বাতিল</button>
+      <button class="btn btn-acc" onclick="saveDoc()"><i class="ti ti-check"></i> সংরক্ষণ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASS = "Manha@.15321";
+let isAdmin = false;
+const BNM = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+
+const INIT_DATA = {
+  members: [
+    {id:1,name:"শিহান",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:2,name:"ইমন",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:3,name:"নাজমুল",phone:"",amount:300,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:4,name:"মাহিন",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:5,name:"মঞ্জু",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:6,name:"শাওন",phone:"",amount:500,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:7,name:"তানজিল",phone:"",amount:500,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:8,name:"জিসান",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:9,name:"নাজির",phone:"",amount:500,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:10,name:"হাছিব",phone:"",amount:500,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:11,name:"তোফায়েল",phone:"",amount:500,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:12,name:"শাহাদাত",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:13,name:"মামুন",phone:"",amount:1000,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:14,name:"তামিম",phone:"",amount:200,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:15,name:"মাসুম",phone:"",amount:200,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:16,name:"রিয়াদ",phone:"",amount:200,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:17,name:"আনাস হৃদয়",phone:"",amount:500,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:18,name:"আলামিন",phone:"",amount:500,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:19,name:"ইব্রাহিম",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:20,name:"মাহবুব",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:21,name:"হৃদয়",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:22,name:"শামিম",phone:"",amount:200,joinDate:"2026-01",address:"তালুকদার বাড়ি",status:"active",note:""},
+    {id:23,name:"সবুজ",phone:"",amount:1000,joinDate:"2026-01",address:"প্রবাসে",status:"probashi",note:"প্রবাসী"},
+    {id:24,name:"তানজিলের পরিচিত প্রবাসী",phone:"",amount:0,joinDate:"2026-05",address:"প্রবাসে",status:"probashi",note:"বিশেষ দাতা"},
+  ],
+  payments: [
+    {id:101,memberId:13,month:"2026-05",amount:1000,date:"2026-05-01",method:"bKash",receipt:"RCP-001",updater:"Admin",note:"মে ২০২৬"},
+    {id:102,memberId:5,month:"2026-05",amount:200,date:"2026-05-01",method:"bKash",receipt:"RCP-002",updater:"Admin",note:"মে ২০২৬"},
+    {id:103,memberId:7,month:"2026-05",amount:510,date:"2026-05-01",method:"bKash",receipt:"RCP-003",updater:"Admin",note:"মে ২০২৬ — ৳10 বেশি"},
+    {id:104,memberId:12,month:"2026-05",amount:200,date:"2026-05-01",method:"bKash",receipt:"RCP-004",updater:"Admin",note:"মে ২০২৬"},
+    {id:105,memberId:19,month:"2026-05",amount:200,date:"2026-05-01",method:"bKash",receipt:"RCP-005",updater:"Admin",note:"মে ২০২৬"},
+    {id:106,memberId:20,month:"2026-05",amount:200,date:"2026-05-01",method:"bKash",receipt:"RCP-006",updater:"Admin",note:"মে ২০২৬"},
+    {id:107,memberId:9,month:"2026-05",amount:510,date:"2026-05-01",method:"bKash",receipt:"RCP-007",updater:"Admin",note:"মে ২০২৬ — ৳10 বেশি"},
+    {id:108,memberId:17,month:"2026-05",amount:510,date:"2026-05-01",method:"bKash",receipt:"RCP-008",updater:"Admin",note:"মে ২০২৬ — ৳10 বেশি"},
+    {id:109,memberId:3,month:"2026-05",amount:300,date:"2026-05-01",method:"bKash",receipt:"RCP-009",updater:"Admin",note:"মে ২০২৬"},
+    {id:110,memberId:6,month:"2026-05",amount:505,date:"2026-05-01",method:"bKash",receipt:"RCP-010",updater:"Admin",note:"মে ২০২৬ — ৳5 বেশি"},
+    {id:111,memberId:1,month:"2026-05",amount:210,date:"2026-05-01",method:"bKash",receipt:"RCP-011",updater:"Admin",note:"মে ২০২৬ — ৳10 বেশি"},
+    {id:112,memberId:18,month:"2026-05",amount:510,date:"2026-05-01",method:"bKash",receipt:"RCP-012",updater:"Admin",note:"মে ২০২৬ — ৳10 বেশি"},
+    {id:113,memberId:11,month:"2026-05",amount:500,date:"2026-05-01",method:"bKash",receipt:"RCP-013",updater:"Admin",note:"মে ২০২৬"},
+    {id:114,memberId:15,month:"2026-05",amount:1020,date:"2026-05-01",method:"bKash",receipt:"RCP-014",updater:"Admin",note:"মে ২০২৬"},
+    {id:115,memberId:22,month:"2026-05",amount:200,date:"2026-05-01",method:"bKash",receipt:"RCP-015",updater:"Admin",note:"মে ২০২৬"},
+    {id:116,memberId:24,month:"2026-05",amount:1020,date:"2026-05-01",method:"bKash",receipt:"RCP-016",updater:"Admin",note:"মে ২০২৬ — বিশেষ দান"},
+  ],
+  expenses: [],
+  docs: [],
+  notifications: [
+    {id:1,text:"মে ২০২৬ — ১৬ জন পেমেন্ট করেছেন। মোট সংগ্রহ: ৳7,895",type:"payment",read:false,date:"2026-05-16"},
+  ],
+  lastUpdate: "১৬ মে ২০২৬",
+  nextReceiptNo: 17
+};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('tbwa_v4');
+    return saved ? JSON.parse(saved) : INIT_DATA;
+  } catch(e) { return INIT_DATA; }
+}
+let D = loadData();
+function save() {
+  D.lastUpdate = new Date().toLocaleDateString('bn-BD');
+  localStorage.setItem('tbwa_v4', JSON.stringify(D));
+}
+function getMember(id) { return D.members.find(m => m.id === id); }
+function mnthName(ym) {
+  if (!ym) return '';
+  const [y, m] = ym.split('-');
+  return BNM[parseInt(m) - 1] + ' ' + y;
+}
+function initials(n) { return n ? n.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) : '?'; }
+function fmtNum(n) { return Math.round(n).toLocaleString('bn-BD'); }
+function fmtDate(d) { return d ? d.split('-').reverse().join('/') : '—'; }
+
+function activeMths() {
+  const now = new Date();
+  const cur = now.getFullYear() + '-' + (String(now.getMonth() + 1).padStart(2, '0'));
+  const res = [];
+  let y = 2026, m = 1;
+  while (true) {
+    const ym = y + '-' + (String(m).padStart(2, '0'));
+    if (ym > cur) break;
+    res.push(ym);
+    m++; if (m > 12) { m = 1; y++; }
+    if (res.length > 36) break;
+  }
+  return res;
+}
+function memberDues(mem) {
+  const mths = activeMths().filter(ym => ym >= mem.joinDate);
+  const paid = new Set(D.payments.filter(p => p.memberId === mem.id).map(p => p.month));
+  const due = mths.filter(ym => !paid.has(ym));
+  return { dueMonths: due, paidMonths: paid, dueAmt: due.length * Number(mem.amount) };
+}
+function memberPaid(mem) { return D.payments.filter(p => p.memberId === mem.id).reduce((s, p) => s + Number(p.amount), 0); }
+
+function goPage(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+  renderPage(page);
+}
+function activePage() { return document.querySelector('.page.active')?.id.replace('page-', ''); }
+function renderPage(p) { ({ dashboard: renderDash, members: renderMembers, payments: renderPayments, dues: renderDues, expenses: renderExpenses, docs: renderDocs, reports: renderReports })[p]?.(); }
+
+function renderDash() {
+  const totC = D.payments.reduce((s, p) => s + Number(p.amount), 0);
+  const totE = D.expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const bal = totC - totE;
+  let totDue = 0;
+  D.members.filter(m => m.amount > 0).forEach(m => { totDue += memberDues(m).dueAmt; });
+  const active = D.members.filter(m => m.status === 'active').length;
+  const probashi = D.members.filter(m => m.status === 'probashi').length;
+  document.getElementById('last-upd').textContent = D.lastUpdate;
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="sc acc"><div class="sc-label"><i class="ti ti-users"></i>মোট সদস্য</div><div class="sc-val">${D.members.length}</div><div class="sc-sub">স্থানীয়: ${active} • প্রবাসী: ${probashi}</div></div>
+    <div class="sc acc"><div class="sc-label"><i class="ti ti-cash"></i>মোট সংগ্রহ</div><div class="sc-val">৳${fmtNum(totC)}</div><div class="sc-sub">${D.payments.length}টি পেমেন্ট</div></div>
+    <div class="sc red"><div class="sc-label"><i class="ti ti-receipt-2"></i>মোট খরচ</div><div class="sc-val">৳${fmtNum(totE)}</div><div class="sc-sub">${D.expenses.length}টি এন্ট্রি</div></div>
+    <div class="sc warn"><div class="sc-label"><i class="ti ti-alert-circle"></i>মোট বকেয়া</div><div class="sc-val">৳${fmtNum(totDue)}</div><div class="sc-sub">পরিশোধ বাকি</div></div>
+    <div class="sc" style="border-left-color:${bal >= 0 ? '#7ecb3a' : 'var(--danger)'}"><div class="sc-label"><i class="ti ti-wallet"></i>বর্তমান ব্যালেন্স</div><div class="sc-val" style="color:${bal >= 0 ? '#fff' : 'var(--danger)'}">৳${fmtNum(bal)}</div><div class="sc-sub">${bal >= 0 ? 'উদ্বৃত্ত' : 'ঘাটতি'}</div></div>
+  `;
+  const rec = [...D.payments].sort((a, b) => b.id - a.id).slice(0, 5);
+  document.getElementById('dash-recent').innerHTML = rec.length === 0 ? '<div class="empty"><i class="ti ti-cash"></i>কোনো পেমেন্ট নেই</div>' : rec.map(p => {
+    const m = getMember(p.memberId);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
+      <div class="avatar">${initials(m?.name)}</div>
+      <div style="flex:1;"><div style="font-size:12px;font-weight:600;">${m?.name || '?'}</div><div style="font-size:10px;color:var(--muted);">${mnthName(p.month)} • ${p.method}</div></div>
+      <div style="font-size:13px;font-weight:700;">৳${fmtNum(p.amount)}</div>
+    </div>`;
+  }).join('');
+  const dueM = D.members.filter(m => m.amount > 0 && memberDues(m).dueMonths.length > 0).slice(0, 5);
+  document.getElementById('dash-dues').innerHTML = dueM.length === 0 ? '<div class="empty" style="color:#7ecb3a;"><i class="ti ti-circle-check"></i>সবাই আপ-টু-ডেট!</div>' : dueM.map(m => {
+    const { dueMonths, dueAmt } = memberDues(m);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
+      <div class="avatar" style="background:var(--dangerb);color:var(--danger);border-color:#5a2020;">${initials(m.name)}</div>
+      <div style="flex:1;"><div style="font-size:12px;font-weight:600;">${m.name}</div><div style="font-size:10px;color:var(--muted);">${dueMonths.length} মাস বকেয়া</div></div>
+      <div style="font-size:13px;font-weight:700;color:var(--danger);">৳${fmtNum(dueAmt)}</div>
+    </div>`;
+  }).join('');
+  const mths = activeMths();
+  const vals = mths.map(ym => D.payments.filter(p => p.month === ym).reduce((s, p) => s + Number(p.amount), 0));
+  const mx = Math.max(...vals, 1);
+  document.getElementById('bar-chart').innerHTML = vals.map(v => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;">
+    <div style="font-size:9px;color:#fff;">${v > 0 ? '৳' + fmtNum(v) : ''}</div>
+    <div style="width:100%;background:${v > 0 ? 'var(--mg2)' : 'var(--dk4)'};border-radius:4px 4px 0 0;height:${Math.round((v / mx) * 80)}px;min-height:3px;"></div>
+  </div>`).join('');
+  document.getElementById('bar-labels').innerHTML = mths.map(ym => `<div style="flex:1;text-align:center;font-size:9px;color:var(--muted);">${BNM[parseInt(ym.split('-')[1]) - 1].slice(0, 3)}</div>`).join('');
+}
+
+let memFilter = '', memStatusFilter = '';
+function renderMembers() {
+  document.getElementById('add-mem-btn').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('mem-act-th').style.display = isAdmin ? '' : 'none';
+  let list = D.members;
+  if (memFilter) list = list.filter(m => m.name.includes(memFilter) || (m.phone || '').includes(memFilter));
+  if (memStatusFilter) list = list.filter(m => m.status === memStatusFilter);
+  document.getElementById('mem-count').textContent = list.length;
+  document.getElementById('mem-body').innerHTML = list.length === 0 ? `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">কোনো সদস্য নেই</td></tr>` : list.map((m, i) => {
+    const paid = memberPaid(m);
+    const { dueAmt } = m.amount > 0 ? memberDues(m) : { dueAmt: 0 };
+    const typeLabel = m.status === 'probashi' ? 'প্রবাসী' : m.status === 'active' ? 'স্থানীয়' : 'Inactive';
+    const typeBadge = m.status === 'probashi' ? 'bpurple' : m.status === 'active' ? 'bg' : 'br';
+    return `<tr>
+      <td>${i + 1}</td>
+      <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">${initials(m.name)}</div><div><div style="font-weight:600;font-size:12px;">${m.name}</div><div style="font-size:10px;color:var(--muted);">${m.note || ''}</div></div></div></td>
+      <td><span class="badge ${typeBadge}">${typeLabel}</span></td>
+      <td><span class="badge bb">৳${fmtNum(m.amount)}/মাস</span></td>
+      <td style="font-size:11px;color:var(--muted);">${mnthName(m.joinDate)}</td>
+      <td style="font-weight:700;">৳${fmtNum(paid)}</td>
+      <td style="font-weight:700;color:${dueAmt > 0 ? 'var(--danger)' : '#fff'};">৳${fmtNum(dueAmt)}</td>
+      <td style="font-size:11px;color:var(--muted);">${m.address || '—'}</td>
+      ${isAdmin ? `<td style="white-space:nowrap;">
+        <button class="btn btn-ghost btn-sm" onclick="editMember(${m.id})"><i class="ti ti-edit"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="deleteMember(${m.id})" style="margin-left:3px;"><i class="ti ti-trash"></i></button>
+      </td>` : ''}
+    </tr>`;
+  }).join('');
+}
+function filterMem(v) { memFilter = v; renderMembers(); }
+function filterMemStatus(v) { memStatusFilter = v; renderMembers(); }
+
+let payFilter = '', payMonthF = '', payMethodF = '';
+function renderPayments() {
+  document.getElementById('add-pay-btn').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('pay-act-th').style.display = isAdmin ? '' : 'none';
+  const months = [...new Set(D.payments.map(p => p.month))].sort().reverse();
+  document.getElementById('pay-month-sel').innerHTML = '<option value="">সব মাস</option>' + months.map(m => `<option value="${m}">${mnthName(m)}</option>`).join('');
+  let list = D.payments;
+  if (payFilter) list = list.filter(p => { const m = getMember(p.memberId); return (m && m.name.includes(payFilter)) || (p.receipt || '').includes(payFilter); });
+  if (payMonthF) list = list.filter(p => p.month === payMonthF);
+  if (payMethodF) list = list.filter(p => p.method === payMethodF);
+  const sorted = [...list].sort((a, b) => b.id - a.id);
+  document.getElementById('pay-body').innerHTML = sorted.length === 0 ? `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">পেমেন্ট নেই</td></tr>` : sorted.map(p => {
+    const m = getMember(p.memberId);
+    return `<tr>
+      <td><span class="badge bgr">${p.receipt || '—'}</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px;"><div class="avatar" style="width:26px;height:26px;font-size:10px;">${initials(m?.name)}</div><span style="font-size:12px;font-weight:500;">${m?.name || '?'}</span></div></td>
+      <td style="font-size:11px;">${mnthName(p.month)}</td>
+      <td style="font-weight:700;">৳${fmtNum(p.amount)}</td>
+      <td style="font-size:11px;">${fmtDate(p.date)}</td>
+      <td><span class="badge ${p.method === 'bKash' || p.method === 'Bank' ? 'bb' : p.method === 'Nagad' ? 'by' : 'bgr'}">${p.method}</span></td>
+      <td style="font-size:11px;color:var(--muted);">${p.updater || '—'}</td>
+      <td style="font-size:11px;color:var(--muted);">${p.note || '—'}</td>
+      ${isAdmin ? `<td><button class="btn btn-danger btn-sm" onclick="deletePayment(${p.id})"><i class="ti ti-trash"></i></button></td>` : ''}
+    </tr>`;
+  }).join('');
+}
+function filterPay(v) { payFilter = v; renderPayments(); }
+function filterPayMonth(v) { payMonthF = v; renderPayments(); }
+function filterPayMethod(v) { payMethodF = v; renderPayments(); }
+
+function renderDues() {
+  const dMs = D.members.filter(m => m.amount > 0).map(m => ({ m, ...memberDues(m) })).filter(x => x.dueMonths.length > 0);
+  const totDue = dMs.reduce((s, x) => s + x.dueAmt, 0);
+  document.getElementById('due-total-badge').innerHTML = `<span class="badge br" style="font-size:12px;padding:5px 12px;">মোট বকেয়া: ৳${fmtNum(totDue)}</span>`;
+  if (dMs.length === 0) { document.getElementById('dues-content').innerHTML = '<div class="card"><div class="empty" style="color:#7ecb3a;"><i class="ti ti-circle-check"></i><p>সব সদস্য আপ-টু-ডেট!</p></div></div>'; return; }
+  document.getElementById('dues-content').innerHTML = dMs.map(({ m, dueMonths, dueAmt }) => `
+    <div class="card card-sm" style="margin-bottom:10px;border-left:3px solid var(--danger);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar" style="background:var(--dangerb);color:var(--danger);border-color:#5a2020;width:40px;height:40px;font-size:13px;">${initials(m.name)}</div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">${m.name} <span class="badge ${m.status === 'probashi' ? 'bpurple' : 'bgr'}" style="font-size:9px;">${m.status === 'probashi' ? 'প্রবাসী' : 'স্থানীয়'}</span></div>
+            <div style="font-size:11px;color:var(--muted);">মাসিক: ৳${fmtNum(m.amount)}</div>
+          </div>
+        </div>
+        <div style="text-align:right;"><div style="font-size:20px;font-weight:800;color:var(--danger);">৳${fmtNum(dueAmt)}</div><div style="font-size:11px;color:var(--muted);">${dueMonths.length} মাস বকেয়া</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">${dueMonths.map(ym => `<span class="badge br">${mnthName(ym)}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function renderExpenses() {
+  document.getElementById('add-exp-btn').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('exp-act-th').style.display = isAdmin ? '' : 'none';
+  const tot = D.expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const cats = {}; D.expenses.forEach(e => { cats[e.category] = (cats[e.category] || 0) + Number(e.amount); });
+  const topCat = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('exp-stats').innerHTML = `
+    <div class="sc red"><div class="sc-label"><i class="ti ti-receipt-2"></i>মোট খরচ</div><div class="sc-val">৳${fmtNum(tot)}</div><div class="sc-sub">${D.expenses.length}টি এন্ট্রি</div></div>
+    <div class="sc warn"><div class="sc-label"><i class="ti ti-tag"></i>সর্বোচ্চ খাত</div><div class="sc-val" style="font-size:13px;">${topCat ? topCat[0] : '—'}</div><div class="sc-sub">${topCat ? '৳' + fmtNum(topCat[1]) : ''}</div></div>
+    <div class="sc red"><div class="sc-label"><i class="ti ti-files"></i>মোট এন্ট্রি</div><div class="sc-val">${D.expenses.length}</div></div>
+  `;
+  const sorted = [...D.expenses].sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('exp-body').innerHTML = sorted.length === 0 ? `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--muted);">কোনো খরচ নেই</td></tr>` : sorted.map((e, i) => `
+    <tr>
+      <td>${i + 1}</td><td style="font-size:11px;">${fmtDate(e.date)}</td>
+      <td style="font-weight:600;font-size:12px;">${e.desc}</td>
+      <td><span class="badge bgr">${e.category}</span></td>
+      <td style="font-size:11px;color:var(--muted);">${e.location || '—'}</td>
+      <td style="font-weight:700;color:var(--danger);">৳${fmtNum(e.amount)}</td>
+      <td style="font-size:11px;">${e.approver || '—'}</td>
+      ${isAdmin ? `<td><button class="btn btn-danger btn-sm" onclick="deleteExpense(${e.id})"><i class="ti ti-trash"></i></button></td>` : ''}
+    </tr>`).join('');
+}
+
+const docIcons = { notice: 'ti-speakerphone', pdf: 'ti-file-type-pdf', photo: 'ti-photo', meeting: 'ti-notes', other: 'ti-file' };
+const docColors = { notice: 'var(--warn)', pdf: 'var(--danger)', photo: '#7ecb3a', meeting: '#5ab0ff', other: 'var(--muted)' };
+function renderDocs() {
+  document.getElementById('add-doc-btn').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('docs-grid').innerHTML = D.docs.length === 0 ? '<div class="empty" style="grid-column:1/-1;"><i class="ti ti-folder"></i><p>কোনো ডকুমেন্ট নেই</p></div>' : D.docs.map(doc => `
+    <div class="card card-sm" style="border-left:3px solid ${docColors[doc.type] || 'var(--muted)'};">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><i class="ti ${docIcons[doc.type] || 'ti-file'}" style="font-size:20px;color:${docColors[doc.type]};"></i><span class="badge bgr">${doc.type}</span></div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">${doc.title}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">${doc.desc || ''}</div>
+      <div style="font-size:10px;color:var(--muted);">${fmtDate(doc.date)}</div>
+      ${doc.link ? `<a href="${doc.link}" target="_blank" style="font-size:11px;color:#7ecb3a;display:inline-flex;align-items:center;gap:3px;margin-top:8px;"><i class="ti ti-external-link"></i> লিংক খুলুন</a>` : ''}
+      ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="deleteDoc(${doc.id})" style="margin-top:8px;width:100%;justify-content:center;"><i class="ti ti-trash"></i> মুছুন</button>` : ''}
+    </div>`).join('');
+}
+
+function renderReports() {
+  const totC = D.payments.reduce((s, p) => s + Number(p.amount), 0);
+  const totE = D.expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const bal = totC - totE;
+  let totDue = 0; D.members.filter(m => m.amount > 0).forEach(m => { totDue += memberDues(m).dueAmt; });
+  document.getElementById('rep-stats').innerHTML = `
+    <div class="sc acc"><div class="sc-label">মোট সংগ্রহ</div><div class="sc-val">৳${fmtNum(totC)}</div></div>
+    <div class="sc red"><div class="sc-label">মোট খরচ</div><div class="sc-val">৳${fmtNum(totE)}</div></div>
+    <div class="sc" style="border-left-color:${bal >= 0 ? '#7ecb3a' : 'var(--danger)'}"><div class="sc-label">বর্তমান ব্যালেন্স</div><div class="sc-val" style="color:${bal >= 0 ? '#fff' : 'var(--danger)'}">৳${fmtNum(bal)}</div></div>
+    <div class="sc warn"><div class="sc-label">মোট বকেয়া</div><div class="sc-val">৳${fmtNum(totDue)}</div></div>
+  `;
+  const totTarget = D.members.filter(m => m.status !== 'inactive' && m.amount > 0).reduce((s, m) => s + Number(m.amount), 0);
+  const mths = activeMths();
+  document.getElementById('rep-monthly').innerHTML = mths.map(ym => {
+    const c = D.payments.filter(p => p.month === ym).reduce((s, p) => s + Number(p.amount), 0);
+    const pct = totTarget > 0 ? Math.round((c / totTarget) * 100) : 0;
+    return `<tr>
+      <td style="font-size:11px;">${mnthName(ym)}</td>
+      <td style="font-weight:700;">৳${fmtNum(c)}</td>
+      <td style="font-size:11px;color:var(--muted);">৳${fmtNum(totTarget)}</td>
+      <td><div style="display:flex;align-items:center;gap:5px;"><div class="pbar" style="width:55px;"><div class="pfill" style="width:${Math.min(pct, 100)}%;"></div></div><span style="font-size:10px;">${pct}%</span></div></td>
+    </tr>`;
+  }).join('');
+  const top = [...D.members].map(m => ({ name: m.name, paid: memberPaid(m), status: m.status })).sort((a, b) => b.paid - a.paid).slice(0, 8);
+  document.getElementById('top-donors').innerHTML = top.filter(c => c.paid > 0).map((c, i) => `
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:14px;font-weight:800;color:var(--mg2);width:18px;">${i + 1}</span>
+      <div class="avatar" style="width:26px;height:26px;font-size:10px;">${initials(c.name)}</div>
+      <span style="flex:1;font-size:12px;">${c.name} ${c.status === 'probashi' ? '<span class="badge bpurple" style="font-size:9px;">প্রবাসী</span>' : ''}</span>
+      <span style="font-weight:700;font-size:12px;">৳${fmtNum(c.paid)}</span>
+    </div>`).join('');
+  const cats = {}; D.expenses.forEach(e => { cats[e.category] = (cats[e.category] || 0) + Number(e.amount); });
+  document.getElementById('exp-cats').innerHTML = Object.keys(cats).length === 0 ? '<div style="color:var(--muted);font-size:12px;padding:10px 0;">কোনো খরচ নেই</div>' : Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;">
+      <span>${k}</span><span style="font-weight:700;color:var(--danger);">৳${fmtNum(v)}</span>
+    </div>`).join('');
+}
+
+function renderNotifs() {
+  const unread = D.notifications.filter(n => !n.read);
+  const nc = document.getElementById('notif-count');
+  nc.style.display = unread.length > 0 ? 'inline' : 'none';
+  if (unread.length > 0) nc.textContent = unread.length;
+  document.getElementById('notif-list').innerHTML = D.notifications.length === 0 ? '<div style="padding:10px;font-size:12px;color:var(--muted);">নোটিফিকেশন নেই</div>' :
+    D.notifications.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}" onclick="markRead(${n.id})">
+      <div class="ndot" style="background:${n.read ? 'var(--muted)' : 'var(--danger)'}"></div>
+      <div><div style="font-size:12px;">${n.text}</div><div style="font-size:10px;color:var(--muted);">${n.date}</div></div>
+    </div>`).join('');
+}
+function toggleNotif() { document.getElementById('notif-list').classList.toggle('open'); }
+function markRead(id) { const n = D.notifications.find(x => x.id === id); if (n) n.read = true; save(); renderNotifs(); }
+function addNotif(text, type) {
+  D.notifications.unshift({ id: Date.now(), text, type, read: false, date: new Date().toLocaleDateString('bn-BD') });
+  if (D.notifications.length > 20) D.notifications = D.notifications.slice(0, 20);
+  save(); renderNotifs();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+window.onclick = e => {
+  document.querySelectorAll('.modal-bg').forEach(m => { if (e.target === m) m.classList.remove('open'); });
+  if (!e.target.closest('.notif-area')) document.getElementById('notif-list').classList.remove('open');
+};
+
+function doLogin() {
+  const pw = document.getElementById('lpw').value;
+  if (pw === PASS) {
+    isAdmin = true; closeModal('login-modal');
+    document.getElementById('login-btn').style.display = 'none';
+    document.getElementById('logout-btn').style.display = 'flex';
+    document.getElementById('admin-tag').style.display = 'flex';
+    renderPage(activePage());
+  } else {
+    const e = document.getElementById('lerr'); e.style.display = 'block'; e.textContent = 'ভুল পাসওয়ার্ড!';
+  }
+}
+function doLogout() {
+  isAdmin = false;
+  document.getElementById('login-btn').style.display = 'flex';
+  document.getElementById('logout-btn').style.display = 'none';
+  document.getElementById('admin-tag').style.display = 'none';
+  renderPage(activePage());
+}
+
+function openAddMember() {
+  if (!isAdmin) return;
+  ['m-name','m-phone','m-camt','m-addr','m-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('m-amt').value = '500';
+  document.getElementById('m-join').value = '2026-01';
+  document.getElementById('m-type').value = 'active';
+  openModal('m-modal');
+}
+function saveMember() {
+  const name = document.getElementById('m-name').value.trim();
+  const amtSel = document.getElementById('m-amt').value;
+  const amount = amtSel === '0' ? Number(document.getElementById('m-camt').value) : Number(amtSel);
+  const joinDate = document.getElementById('m-join').value;
+  if (!name || !joinDate) { alert('নাম ও যোগদানের মাস দিন।'); return; }
+  D.members.push({ id: Date.now(), name, phone: document.getElementById('m-phone').value, amount, joinDate, address: document.getElementById('m-addr').value, status: document.getElementById('m-type').value, note: document.getElementById('m-note').value });
+  addNotif(`নতুন সদস্য: ${name}`, 'member');
+  save(); closeModal('m-modal'); renderMembers();
+}
+function editMember(id) {
+  if (!isAdmin) return;
+  const m = getMember(id); if (!m) return;
+  document.getElementById('m-name').value = m.name;
+  document.getElementById('m-phone').value = m.phone || '';
+  document.getElementById('m-amt').value = [200,300,500,1000].includes(m.amount) ? m.amount : 0;
+  document.getElementById('m-camt').value = m.amount;
+  document.getElementById('m-join').value = m.joinDate;
+  document.getElementById('m-addr').value = m.address || '';
+  document.getElementById('m-type').value = m.status || 'active';
+  document.getElementById('m-note').value = m.note || '';
+  D.members = D.members.filter(x => x.id !== id);
+  openModal('m-modal');
+}
+function deleteMember(id) {
+  if (!isAdmin || !confirm('এই সদস্য মুছে ফেলবেন?')) return;
+  D.members = D.members.filter(x => x.id !== id);
+  D.payments = D.payments.filter(p => p.memberId !== id);
+  save(); renderMembers();
+}
+
+function openAddPayment() {
+  if (!isAdmin) return;
+  const sel = document.getElementById('p-mem');
+  sel.innerHTML = D.members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+  document.getElementById('p-month').value = '2026-05';
+  document.getElementById('p-date').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('p-amt').value = '';
+  document.getElementById('p-receipt').value = 'RCP-' + String(D.nextReceiptNo).padStart(3, '0');
+  document.getElementById('p-updater').value = '';
+  document.getElementById('p-note').value = '';
+  const m = getMember(Number(sel.value)); if (m) document.getElementById('p-amt').value = m.amount;
+  sel.onchange = () => { const m = getMember(Number(sel.value)); if (m) document.getElementById('p-amt').value = m.amount; };
+  openModal('p-modal');
+}
+function savePayment() {
+  const memberId = Number(document.getElementById('p-mem').value);
+  const month = document.getElementById('p-month').value;
+  const amount = Number(document.getElementById('p-amt').value);
+  const date = document.getElementById('p-date').value;
+  if (!memberId || !month || !amount || !date) { alert('সব তথ্য পূরণ করুন।'); return; }
+  if (D.payments.find(p => p.memberId === memberId && p.month === month)) { alert('এই মাসের পেমেন্ট ইতিমধ্যে আছে!'); return; }
+  const m = getMember(memberId);
+  D.payments.push({ id: Date.now(), memberId, month, amount, date, method: document.getElementById('p-method').value, receipt: document.getElementById('p-receipt').value, updater: document.getElementById('p-updater').value, note: document.getElementById('p-note').value });
+  D.nextReceiptNo++;
+  addNotif(`${m?.name} — ${mnthName(month)} ৳${fmtNum(amount)} পেমেন্ট`, 'payment');
+  save(); closeModal('p-modal'); renderPayments();
+}
+function deletePayment(id) { if (!isAdmin || !confirm('মুছে ফেলবেন?')) return; D.payments = D.payments.filter(p => p.id !== id); save(); renderPayments(); }
+
+function openAddExpense() {
+  if (!isAdmin) return;
+  ['e-date','e-amt','e-desc','e-loc','e-app'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('e-date').value = new Date().toISOString().slice(0, 10);
+  openModal('e-modal');
+}
+function saveExpense() {
+  const date = document.getElementById('e-date').value, amount = Number(document.getElementById('e-amt').value), desc = document.getElementById('e-desc').value.trim();
+  if (!date || !amount || !desc) { alert('তারিখ, পরিমাণ ও বিবরণ দিন।'); return; }
+  D.expenses.push({ id: Date.now(), date, desc, category: document.getElementById('e-cat').value, location: document.getElementById('e-loc').value, amount, approver: document.getElementById('e-app').value });
+  addNotif(`খরচ: ${desc} — ৳${fmtNum(amount)}`, 'expense');
+  save(); closeModal('e-modal'); renderExpenses();
+}
+function deleteExpense(id) { if (!isAdmin || !confirm('মুছে ফেলবেন?')) return; D.expenses = D.expenses.filter(e => e.id !== id); save(); renderExpenses(); }
+
+function openAddDoc() {
+  if (!isAdmin) return;
+  ['d-title','d-link','d-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('d-date').value = new Date().toISOString().slice(0, 10);
+  openModal('d-modal');
+}
+function saveDoc() {
+  const title = document.getElementById('d-title').value.trim(); if (!title) { alert('শিরোনাম দিন।'); return; }
+  D.docs.push({ id: Date.now(), title, type: document.getElementById('d-type').value, date: document.getElementById('d-date').value, link: document.getElementById('d-link').value, desc: document.getElementById('d-desc').value });
+  save(); closeModal('d-modal'); renderDocs();
+}
+function deleteDoc(id) { if (!isAdmin || !confirm('মুছে ফেলবেন?')) return; D.docs = D.docs.filter(d => d.id !== id); save(); renderDocs(); }
+
+function updateClock() {
+  const now = new Date();
+  const cb = document.getElementById('clock-box');
+  if (cb) cb.innerHTML = `<div style="font-size:14px;font-weight:700;color:#fff;">${now.toLocaleTimeString('bn-BD')}</div><div style="font-size:10px;color:var(--muted);">${now.toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>`;
+}
+
+renderNotifs();
+renderDash();
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
